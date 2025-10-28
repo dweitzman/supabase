@@ -186,6 +186,29 @@ const InfrastructureInfo = () => {
                             ),
                           ]}
                         />
+                        <Input
+                          readOnly
+                          disabled
+                          value={project?.multigres_enabled ? 'Enabled' : 'Disabled'}
+                          label="High Availability"
+                          actions={
+                            project?.multigres_enabled
+                              ? [
+                                  <Tooltip>
+                                    <TooltipTrigger>
+                                      <Badge variant="brand" className="mr-1">
+                                        Multigres
+                                      </Badge>
+                                    </TooltipTrigger>
+                                    <TooltipContent side="bottom" className="w-52 text-center">
+                                      This project uses Multigres for distributed database
+                                      architecture with automatic failover
+                                    </TooltipContent>
+                                  </Tooltip>,
+                                ]
+                              : undefined
+                          }
+                        />
                       </>
                     )}
 

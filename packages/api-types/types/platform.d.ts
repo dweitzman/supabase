@@ -5003,6 +5003,8 @@ export interface components {
         | '48xlarge_high_memory'
       name: string
       organization_slug: string
+      /** @description Enable multigres for high availability. Only available on paid plans. */
+      multigres_enabled?: boolean
       /**
        * @description Postgres engine version. If not provided, the latest version will be used.
        * @enum {string}
@@ -7145,6 +7147,7 @@ export interface components {
         }[]
         inserted_at: string
         is_branch: boolean
+        multigres_enabled?: boolean
         name: string
         ref: string
         region: string

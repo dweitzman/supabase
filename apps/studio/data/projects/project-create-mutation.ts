@@ -36,6 +36,7 @@ export type ProjectCreateVariables = {
   dbInstanceSize?: DesiredInstanceSize
   dataApiExposedSchemas?: string[]
   dataApiUseApiSchema?: boolean
+  multigresEnabled?: boolean
   postgresEngine?: PostgresEngine
   releaseChannel?: ReleaseChannel
 }
@@ -53,6 +54,7 @@ export async function createProject({
   dbInstanceSize,
   dataApiExposedSchemas,
   dataApiUseApiSchema,
+  multigresEnabled,
   postgresEngine,
   releaseChannel,
 }: ProjectCreateVariables) {
@@ -71,6 +73,7 @@ export async function createProject({
     desired_instance_size: dbInstanceSize,
     data_api_exposed_schemas: dataApiExposedSchemas,
     data_api_use_api_schema: dataApiUseApiSchema,
+    multigres_enabled: multigresEnabled,
     postgres_engine: postgresEngine,
     release_channel: releaseChannel,
   }

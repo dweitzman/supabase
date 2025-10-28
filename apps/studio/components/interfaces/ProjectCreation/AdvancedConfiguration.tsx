@@ -1,10 +1,14 @@
 import { ChevronRight } from 'lucide-react'
 import { UseFormReturn } from 'react-hook-form'
 
+import { useFlag } from 'common'
 import { DocsButton } from 'components/ui/DocsButton'
+import { UpgradePlanButton } from 'components/ui/UpgradePlanButton'
+import { useSelectedOrganizationQuery } from 'data/organizations/organization-query'
 import Panel from 'components/ui/Panel'
 import { DOCS_URL } from 'lib/constants'
 import {
+  Alert,
   Badge,
   cn,
   Collapsible_Shadcn_,
@@ -31,6 +35,10 @@ export const AdvancedConfiguration = ({
   layout = 'horizontal',
   collapsible = true,
 }: AdvancedConfigurationProps) => {
+  const highAvailabilityEnabled = useFlag('enableHighAvailability')
+  const { data: currentOrg } = useSelectedOrganizationQuery()
+  const isFreePlan = currentOrg?.plan?.id === 'free'
+
   const content = (
     <>
       <FormField_Shadcn_
@@ -105,6 +113,92 @@ export const AdvancedConfiguration = ({
           </>
         )}
       />
+      {highAvailabilityEnabled && (
+        <FormField_Shadcn_
+          name="useHighAvailability"
+          control={form.control}
+          render={({ field }) => (
+            <>
+              <FormItemLayout
+                layout={layout}
+                label="High Availability"
+                className="[&>div>label]:!break-normal"
+              >
+                <FormControl_Shadcn_>
+                  <RadioGroupStacked
+                    // Due to radio group not supporting boolean values
+                    // value is converted to boolean
+                    onValueChange={(value) => field.onChange(value === 'true')}
+                    defaultValue={field.value.toString()}
+                  >
+                    <FormItem_Shadcn_ asChild>
+                      <FormControl_Shadcn_>
+                        <RadioGroupStackedItem
+                          value="false"
+                          // @ts-ignore
+                          label={
+                            <>
+                              Standard
+                              <Badge color="scale" className="ml-2">
+                                Default
+                              </Badge>
+                            </>
+                          }
+                          description="Single database instance"
+                          className="[&>div>div>p]:text-left [&>div>div>p]:text-xs"
+                        />
+                      </FormControl_Shadcn_>
+                    </FormItem_Shadcn_>
+                    <FormItem_Shadcn_ asChild>
+                      <FormControl_Shadcn_>
+                        <RadioGroupStackedItem
+                          value="true"
+                          disabled={isFreePlan}
+                          // @ts-ignore
+                          label={
+                            <>
+                              High Availability
+                              <Badge color="brand" className="ml-2">
+                                Pro
+                              </Badge>
+                            </>
+                          }
+                          description="Distributed database with automatic failover"
+                          className={cn(
+                            '[&>div>div>p]:text-left [&>div>div>p]:text-xs',
+                            form.getValues('useHighAvailability') ? '!rounded-b-none' : ''
+                          )}
+                        />
+                      </FormControl_Shadcn_>
+                    </FormItem_Shadcn_>
+                  </RadioGroupStacked>
+                </FormControl_Shadcn_>
+                {form.getValues('useHighAvailability') && isFreePlan && (
+                  <Alert
+                    withIcon
+                    variant="info"
+                    className="rounded-t-none [&>div]:text-xs"
+                    title="High Availability is only available on paid plans"
+                    actions={<UpgradePlanButton source="projectCreation" plan="Pro" />}
+                  >
+                    Upgrade to a paid plan to enable High Availability for your project
+                  </Alert>
+                )}
+                {form.getValues('useHighAvailability') && !isFreePlan && (
+                  <Admonition
+                    type="note"
+                    className="rounded-t-none [&>div]:text-xs"
+                    title="High Availability uses Multigres"
+                    description="Your project will use Multigres for distributed database architecture with automatic failover capabilities."
+                  >
+                    <DocsButton className="mt-2" href={`${DOCS_URL}/guides/database/multigres`} />
+                  </Admonition>
+                )}
+              </FormItemLayout>
+            </>
+          )}
+        />
+      )}
       <p className="text-xs text-foreground-lighter mt-3">
         These settings cannot be changed after the project is created
       </p>

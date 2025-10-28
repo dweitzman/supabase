@@ -10,6 +10,7 @@ import type { ResourceWarning } from 'data/usage/resource-warnings-query'
 import { useCustomContent } from 'hooks/custom-content/useCustomContent'
 import { useIsFeatureEnabled } from 'hooks/misc/useIsFeatureEnabled'
 import { BASE_PATH } from 'lib/constants'
+import { Badge } from 'ui'
 import { inferProjectStatus } from './ProjectCard.utils'
 import { ProjectCardStatus } from './ProjectCardStatus'
 
@@ -64,6 +65,9 @@ export const ProjectCard = ({
                   cloudProvider={project.cloud_provider}
                   computeSize={getComputeSize(project)}
                 />
+              )}
+              {project.multigres_enabled && (
+                <Badge variant="brand">High Availability</Badge>
               )}
               {isVercelIntegrated && (
                 <div className="w-fit p-1 border rounded-md flex items-center text-black dark:text-white">

@@ -28,6 +28,7 @@ export const FormSchema = z.object({
   useApiSchema: z.boolean(),
   postgresVersionSelection: z.string(),
   useOrioleDb: z.boolean(),
+  useHighAvailability: z.boolean(),
 })
 
 export type CreateProjectForm = z.infer<typeof FormSchema>

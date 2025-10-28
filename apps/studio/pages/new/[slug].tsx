@@ -137,6 +137,7 @@ const Wizard: NextPageWithLayout = () => {
       useApiSchema: false,
       postgresVersionSelection: '',
       useOrioleDb: false,
+      useHighAvailability: false,
     },
   })
   const { instanceSize: watchedInstanceSize, cloudProvider, dbRegion, organization } = form.watch()
@@ -288,6 +289,7 @@ const Wizard: NextPageWithLayout = () => {
       useApiSchema,
       postgresVersionSelection,
       useOrioleDb,
+      useHighAvailability,
     } = values
 
     if (useOrioleDb && !availableOrioleVersion) {
@@ -313,6 +315,7 @@ const Wizard: NextPageWithLayout = () => {
       dbInstanceSize: isFreePlan ? undefined : (instanceSize as DesiredInstanceSize),
       dataApiExposedSchemas: !dataApi ? [] : undefined,
       dataApiUseApiSchema: !dataApi ? false : useApiSchema,
+      multigresEnabled: useHighAvailability,
       postgresEngine: useOrioleDb ? availableOrioleVersion?.postgres_engine : postgresEngine,
       releaseChannel: useOrioleDb ? availableOrioleVersion?.release_channel : releaseChannel,
       ...(smartRegionEnabled ? { regionSelection: selectedRegion } : { dbRegion }),

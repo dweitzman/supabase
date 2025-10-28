@@ -8,7 +8,7 @@ import { getComputeSize, OrgProject } from 'data/projects/org-projects-infinite-
 import type { ResourceWarning } from 'data/usage/resource-warnings-query'
 import { BASE_PATH } from 'lib/constants'
 import { Organization } from 'types'
-import { TableCell, TableRow } from 'ui'
+import { Badge, TableCell, TableRow } from 'ui'
 import { TimestampInfo } from 'ui-patterns'
 import { inferProjectStatus } from './ProjectCard.utils'
 import { ProjectCardStatus } from './ProjectCardStatus'
@@ -93,7 +93,7 @@ export const ProjectTableRow = ({
         />
       </TableCell>
       <TableCell>
-        <div className="w-fit">
+        <div className="w-fit flex items-center gap-1.5">
           {project.status !== 'INACTIVE' ? (
             <ComputeBadgeWrapper
               slug={organization?.slug}
@@ -103,6 +103,9 @@ export const ProjectTableRow = ({
             />
           ) : (
             <span className="text-xs text-foreground-light">-</span>
+          )}
+          {project.multigres_enabled && (
+            <Badge variant="brand">High Availability</Badge>
           )}
         </div>
       </TableCell>
